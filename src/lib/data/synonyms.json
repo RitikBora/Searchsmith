@@ -1,0 +1,419 @@
+{
+  "software-engineer": {
+    "canonical": "Software Engineer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["SWE", "SDE"],
+    "variants": ["Software Developer", "Programmer"],
+    "related": ["Backend Engineer", "Full Stack Engineer"],
+    "ambiguous": false
+  },
+  "frontend-engineer": {
+    "canonical": "Frontend Engineer",
+    "category": "title",
+    "surfaceForms": ["Front-End Engineer", "Front End Engineer"],
+    "abbreviations": ["FE"],
+    "variants": ["Frontend Developer", "UI Developer"],
+    "related": [],
+    "ambiguous": false
+  },
+  "backend-engineer": {
+    "canonical": "Backend Engineer",
+    "category": "title",
+    "surfaceForms": ["Back-End Engineer", "Back End Engineer"],
+    "abbreviations": ["BE"],
+    "variants": ["Backend Developer"],
+    "related": [],
+    "ambiguous": false
+  },
+  "fullstack-engineer": {
+    "canonical": "Full Stack Engineer",
+    "category": "title",
+    "surfaceForms": ["Fullstack Engineer", "Full-Stack Engineer"],
+    "abbreviations": [],
+    "variants": ["Full Stack Developer"],
+    "related": ["Backend Engineer", "Frontend Engineer"],
+    "ambiguous": false
+  },
+  "devops-engineer": {
+    "canonical": "DevOps Engineer",
+    "category": "title",
+    "surfaceForms": ["Dev Ops Engineer"],
+    "abbreviations": [],
+    "variants": [],
+    "related": ["Site Reliability Engineer", "Cloud Engineer"],
+    "ambiguous": false
+  },
+  "site-reliability-engineer": {
+    "canonical": "Site Reliability Engineer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["SRE"],
+    "variants": [],
+    "related": ["DevOps Engineer"],
+    "ambiguous": false
+  },
+  "data-scientist": {
+    "canonical": "Data Scientist",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["DS"],
+    "variants": [],
+    "related": ["Machine Learning Engineer", "Data Analyst"],
+    "ambiguous": false
+  },
+  "data-engineer": {
+    "canonical": "Data Engineer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["DE"],
+    "variants": [],
+    "related": ["Data Scientist"],
+    "ambiguous": false
+  },
+  "machine-learning-engineer": {
+    "canonical": "Machine Learning Engineer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["MLE", "ML Engineer"],
+    "variants": [],
+    "related": ["Data Scientist"],
+    "ambiguous": false
+  },
+  "data-analyst": {
+    "canonical": "Data Analyst",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": [],
+    "related": ["Data Scientist", "Business Analyst"],
+    "ambiguous": false
+  },
+  "product-manager": {
+    "canonical": "Product Manager",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["PM"],
+    "variants": [],
+    "related": ["Product Owner"],
+    "ambiguous": true
+  },
+  "project-manager": {
+    "canonical": "Project Manager",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["PM"],
+    "variants": [],
+    "related": ["Program Manager"],
+    "ambiguous": true
+  },
+  "program-manager": {
+    "canonical": "Program Manager",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["PM"],
+    "variants": [],
+    "related": ["Project Manager"],
+    "ambiguous": true
+  },
+  "qa-engineer": {
+    "canonical": "QA Engineer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Quality Assurance Engineer", "Test Engineer"],
+    "related": ["SDET"],
+    "ambiguous": false
+  },
+  "engineering-manager": {
+    "canonical": "Engineering Manager",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["EM"],
+    "variants": [],
+    "related": [],
+    "ambiguous": false
+  },
+  "technical-lead": {
+    "canonical": "Technical Lead",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["TL"],
+    "variants": ["Tech Lead"],
+    "related": [],
+    "ambiguous": false
+  },
+  "solutions-architect": {
+    "canonical": "Solutions Architect",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["SA"],
+    "variants": [],
+    "related": [],
+    "ambiguous": false
+  },
+  "systems-administrator": {
+    "canonical": "Systems Administrator",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["SysAdmin"],
+    "variants": [],
+    "related": [],
+    "ambiguous": false
+  },
+  "security-engineer": {
+    "canonical": "Security Engineer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": [],
+    "related": ["Security Analyst", "Penetration Tester"],
+    "ambiguous": false
+  },
+  "cloud-engineer": {
+    "canonical": "Cloud Engineer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": [],
+    "related": ["DevOps Engineer"],
+    "ambiguous": false
+  },
+  "mobile-developer": {
+    "canonical": "Mobile Developer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Mobile Engineer"],
+    "related": ["iOS Developer", "Android Developer"],
+    "ambiguous": false
+  },
+  "ios-developer": {
+    "canonical": "iOS Developer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["iOS Engineer"],
+    "related": ["Mobile Developer"],
+    "ambiguous": false
+  },
+  "android-developer": {
+    "canonical": "Android Developer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Android Engineer"],
+    "related": ["Mobile Developer"],
+    "ambiguous": false
+  },
+  "ux-designer": {
+    "canonical": "UX Designer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["User Experience Designer"],
+    "related": ["UI Designer", "Product Designer"],
+    "ambiguous": false
+  },
+  "ui-designer": {
+    "canonical": "UI Designer",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["User Interface Designer"],
+    "related": ["UX Designer"],
+    "ambiguous": false
+  },
+  "database-administrator": {
+    "canonical": "Database Administrator",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["DBA"],
+    "variants": [],
+    "related": [],
+    "ambiguous": false
+  },
+  "business-analyst": {
+    "canonical": "Business Analyst",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": ["BA"],
+    "variants": [],
+    "related": ["Data Analyst"],
+    "ambiguous": false
+  },
+  "scrum-master": {
+    "canonical": "Scrum Master",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": [],
+    "related": ["Agile Coach"],
+    "ambiguous": false
+  },
+  "cto": {
+    "canonical": "CTO",
+    "category": "title",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Chief Technology Officer"],
+    "related": [],
+    "ambiguous": false
+  },
+  "javascript": {
+    "canonical": "JavaScript",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": ["JS"],
+    "variants": [],
+    "related": [],
+    "ambiguous": false
+  },
+  "typescript": {
+    "canonical": "TypeScript",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": ["TS"],
+    "variants": [],
+    "related": [],
+    "ambiguous": false
+  },
+  "react": {
+    "canonical": "React",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["ReactJS", "React.js"],
+    "related": [],
+    "ambiguous": false
+  },
+  "vue": {
+    "canonical": "Vue",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Vue.js", "VueJS"],
+    "related": [],
+    "ambiguous": false
+  },
+  "nodejs": {
+    "canonical": "Node.js",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Node", "NodeJS"],
+    "related": [],
+    "ambiguous": false
+  },
+  "aws": {
+    "canonical": "AWS",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Amazon Web Services"],
+    "related": [],
+    "ambiguous": false
+  },
+  "gcp": {
+    "canonical": "GCP",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Google Cloud Platform", "Google Cloud"],
+    "related": [],
+    "ambiguous": false
+  },
+  "azure": {
+    "canonical": "Azure",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Microsoft Azure"],
+    "related": [],
+    "ambiguous": false
+  },
+  "kubernetes": {
+    "canonical": "Kubernetes",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": ["K8s"],
+    "variants": [],
+    "related": [],
+    "ambiguous": false
+  },
+  "cicd": {
+    "canonical": "CI/CD",
+    "category": "skill",
+    "surfaceForms": ["CI CD", "CICD"],
+    "abbreviations": [],
+    "variants": [
+      "Continuous Integration and Continuous Delivery",
+      "Continuous Integration and Continuous Deployment"
+    ],
+    "related": [],
+    "ambiguous": false
+  },
+  "machine-learning": {
+    "canonical": "Machine Learning",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": ["ML"],
+    "variants": [],
+    "related": [],
+    "ambiguous": false
+  },
+  "artificial-intelligence": {
+    "canonical": "Artificial Intelligence",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": ["AI"],
+    "variants": [],
+    "related": [],
+    "ambiguous": false
+  },
+  "csharp": {
+    "canonical": "C#",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["C Sharp", "CSharp"],
+    "related": [],
+    "ambiguous": false
+  },
+  "rest-api": {
+    "canonical": "REST API",
+    "category": "skill",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["RESTful API"],
+    "related": [],
+    "ambiguous": false
+  },
+  "bangalore": {
+    "canonical": "Bangalore",
+    "category": "geo",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Bengaluru"],
+    "related": [],
+    "ambiguous": false
+  },
+  "gurgaon": {
+    "canonical": "Gurgaon",
+    "category": "geo",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Gurugram"],
+    "related": [],
+    "ambiguous": false
+  },
+  "remote": {
+    "canonical": "Remote",
+    "category": "geo",
+    "surfaceForms": [],
+    "abbreviations": [],
+    "variants": ["Work From Home", "WFH"],
+    "related": [],
+    "ambiguous": false
+  }
+}
