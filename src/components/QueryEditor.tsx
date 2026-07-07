@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { createSynonymIndex, type SearchResult } from "@/lib/synonyms/index";
 import synonymsJson from "@/lib/data/synonyms.json";
 import type { SynonymDataset } from "@/lib/synonyms/types";
@@ -28,8 +28,18 @@ export interface QueryEditorProps {
 
 export function QueryEditor({ value, onChange, onPick }: QueryEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const pendingCaretRef = useRef<number | null>(null);
   const [suggestions, setSuggestions] = useState<SearchResult[]>([]);
   const [wordRange, setWordRange] = useState<{ start: number; end: number } | null>(null);
+
+  // runs synchronously in the same commit as the value update — no frame
+  // gap where a fast typist's next keystroke could race the caret move
+  useLayoutEffect(() => {
+    if (pendingCaretRef.current === null) return;
+    const caret = pendingCaretRef.current;
+    pendingCaretRef.current = null;
+    textareaRef.current?.setSelectionRange(caret, caret);
+  }, [value]);
 
   function updateSuggestions(text: string, caret: number) {
     const range = findCurrentWordRange(text, caret);
@@ -62,16 +72,12 @@ export function QueryEditor({ value, onChange, onPick }: QueryEditorProps) {
     const after = value.slice(wordRange.end);
     const next = `${before}${result.entry.canonical}${after}`;
 
+    pendingCaretRef.current = before.length + result.entry.canonical.length;
     onChange(next);
     onPick(result.id);
     setSuggestions([]);
     setWordRange(null);
-
-    requestAnimationFrame(() => {
-      const caret = before.length + result.entry.canonical.length;
-      textareaRef.current?.focus();
-      textareaRef.current?.setSelectionRange(caret, caret);
-    });
+    textareaRef.current?.focus();
   }
 
   return (
@@ -82,21 +88,35 @@ export function QueryEditor({ value, onChange, onPick }: QueryEditorProps) {
         onChange={handleChange}
         onClick={handleCaretMove}
         onKeyUp={handleCaretMove}
+        onBlur={() => {
+          setSuggestions([]);
+          setWordRange(null);
+        }}
         rows={4}
         className="w-full rounded border border-zinc-300 p-3 font-mono text-sm dark:border-zinc-700 dark:bg-zinc-900"
         placeholder='Type a Boolean query, e.g. Software Engineer AND (React OR Vue)'
       />
       {suggestions.length > 0 && (
         <ul className="absolute left-0 top-full z-10 mt-1 w-full max-w-sm rounded border border-zinc-300 bg-white shadow dark:border-zinc-700 dark:bg-zinc-900">
+          {suggestions.some((s) => s.entry.ambiguous) && (
+            <li className="border-b border-zinc-200 px-3 py-1 text-xs text-zinc-500 dark:border-zinc-700">
+              Multiple meanings — choose one:
+            </li>
+          )}
           {suggestions.map((s) => (
             <li key={s.id}>
               <button
                 type="button"
-                className="block w-full px-3 py-1.5 text-left text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                className="flex w-full items-center justify-between px-3 py-1.5 text-left text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => handlePick(s)}
               >
-                {s.entry.canonical}
+                <span>{s.entry.canonical}</span>
+                {s.entry.ambiguous && (
+                  <span className="shrink-0 rounded bg-zinc-200 px-1.5 py-0.5 text-[10px] uppercase text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300">
+                    choose
+                  </span>
+                )}
               </button>
             </li>
           ))}
