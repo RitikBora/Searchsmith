@@ -1,0 +1,35 @@
+:root {
+  /* ---- Base palette: indigo / precision-tech ---- */
+  --indigo-900: #2A2465;
+  --indigo-700: #3C3489;   /* primary */
+  --indigo-500: #5F57C4;
+  --periwinkle-400: #7F77DD; /* accent */
+  --periwinkle-200: #B7B2EE;
+  --tint-100: #EEEDFE;      /* bg tint */
+  --white: #FFFFFF;
+
+  /* ---- Neutrals ---- */
+  --ink-900: #2C2C2A;       /* primary text */
+  --ink-600: #5F5E5A;       /* secondary text */
+  --ink-300: #A9A8A3;
+  --line-200: #E4E3EC;      /* borders */
+  --paper-50: #FAFAFC;
+
+  /* ---- Semantic ---- */
+  --danger: #C7443B;
+  --success: #2E9367;
+  --warning: #C08A1E;
+
+  /* ---- Semantic aliases ---- */
+  --color-primary: var(--indigo-700);
+  --color-primary-hover: var(--indigo-900);
+  --color-accent: var(--periwinkle-400);
+  --surface-page: var(--white);
+  --surface-tint: var(--tint-100);
+  --surface-card: var(--white);
+  --text-body: var(--ink-900);
+  --text-muted: var(--ink-600);
+  --text-on-primary: var(--white);
+  --border-default: var(--line-200);
+  --focus-ring: var(--periwinkle-400);
+}

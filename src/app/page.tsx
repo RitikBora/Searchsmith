@@ -18,8 +18,61 @@ import { loadExpandSynonymsPref, saveExpandSynonymsPref } from "@/lib/prefs";
 import { buildShareUrl, parseShareHash } from "@/lib/shareLink";
 import { autoCloseBrackets } from "@/lib/compiler/brackets";
 import { TEMPLATES } from "@/lib/templates";
+import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 
 const dataset = synonymsJson as SynonymDataset;
+
+function Header() {
+  return (
+    <header
+      className="sticky top-0 z-10 flex items-center gap-[10px] px-[var(--space-6)] py-[var(--space-4)]"
+      style={{
+        borderBottom: "1px solid var(--border-default)",
+        background: "rgba(255,255,255,0.85)",
+        backdropFilter: "blur(8px)",
+      }}
+    >
+      <span
+        className="flex h-8 w-8 items-center justify-center rounded-[9px] text-white"
+        style={{ background: "var(--indigo-700)" }}
+      >
+        <Icon name="search-check" size={19} stroke={2.2} />
+      </span>
+      <span
+        className="text-[20px] font-[var(--weight-bold)] tracking-[var(--tracking-tight)] text-[var(--ink-900)]"
+        style={{ fontFamily: "var(--font-display)" }}
+      >
+        Search<span style={{ color: "var(--indigo-700)" }}>Smith</span>
+      </span>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="mx-auto max-w-[760px] px-[var(--space-5)] pb-[36px] pt-[56px] text-center">
+      <Badge tone="accent">
+        <Icon name="sparkles" size={12} /> Boolean, corrected
+      </Badge>
+      <h1
+        className="mt-[18px] text-[46px] font-[var(--weight-bold)] leading-[1.05] tracking-[-0.025em] text-[var(--ink-900)]"
+        style={{ fontFamily: "var(--font-display)" }}
+      >
+        Fix your Boolean
+        <br />
+        in one paste.
+      </h1>
+      <p className="mx-auto mt-[16px] max-w-[520px] text-[17px] leading-[1.55] text-[var(--text-muted)]">
+        SearchSmith lints recruiter search strings, catches unbalanced parentheses and stray
+        operators, expands synonyms, and rewrites them into clean, portable Boolean for LinkedIn
+        or a Google X-ray search.
+      </p>
+    </section>
+  );
+}
 
 export default function Home() {
   const [query, setQuery] = useState("");
@@ -28,6 +81,7 @@ export default function Home() {
   const [savedSearches, setSavedSearches] = useState<SavedSearch[]>([]);
   const [saveName, setSaveName] = useState("");
   const [hydrated, setHydrated] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
 
   // runs once on mount: a shared link takes priority over the stored prefs
   useEffect(() => {
@@ -83,6 +137,8 @@ export default function Home() {
       pickedConcepts: Array.from(pickedConcepts),
     });
     navigator.clipboard.writeText(url);
+    setShareCopied(true);
+    setTimeout(() => setShareCopied(false), 1600);
   }
 
   function handleFixBrackets() {
@@ -90,88 +146,120 @@ export default function Home() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center gap-4 p-8">
-      <h1 className="text-xl font-semibold">Boolean Builder</h1>
+    <main className="flex min-h-screen flex-col">
+      <Header />
+      <Hero />
 
-      <div className="flex w-full max-w-2xl gap-2">
-        {TEMPLATES.map((template) => (
-          <button
-            key={template.label}
-            type="button"
-            onClick={() => {
-              setQuery(template.rawText);
-              setPickedConcepts(new Set(template.pickedConcepts));
-            }}
-            className="rounded border border-zinc-300 px-3 py-1 text-sm dark:border-zinc-700"
-          >
-            {template.label}
-          </button>
-        ))}
-      </div>
+      <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-[var(--space-7)] px-[var(--space-6)] pb-[72px]">
+        <div className="flex flex-wrap gap-[var(--space-2)]">
+          {TEMPLATES.map((template) => (
+            <Button
+              key={template.label}
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setQuery(template.rawText);
+                setPickedConcepts(new Set(template.pickedConcepts));
+              }}
+            >
+              {template.label}
+            </Button>
+          ))}
+        </div>
 
-      <QueryEditor
-        value={query}
-        onChange={setQuery}
-        onPick={(id) =>
-          setPickedConcepts((prev) => {
-            const next = new Set(prev);
-            next.add(id);
-            return next;
-          })
-        }
-      />
-
-      <div className="flex w-full max-w-2xl items-center justify-between">
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={expandSynonyms}
-            onChange={(e) => setExpandSynonyms(e.target.checked)}
+        <Card padding="20px">
+          <div className="mb-[var(--space-3)] flex items-center justify-between">
+            <span
+              className="text-[15px] font-[var(--weight-semibold)] text-[var(--ink-900)]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Paste your Boolean
+            </span>
+            <Badge tone="neutral">Recruiter string</Badge>
+          </div>
+          <QueryEditor
+            value={query}
+            onChange={setQuery}
+            onPick={(id) =>
+              setPickedConcepts((prev) => {
+                const next = new Set(prev);
+                next.add(id);
+                return next;
+              })
+            }
           />
-          Expand synonyms
-        </label>
-        <button
-          type="button"
-          onClick={handleShare}
-          className="rounded border border-zinc-300 px-3 py-1 text-sm dark:border-zinc-700"
-        >
-          Copy share link
-        </button>
-      </div>
+          <div className="mt-[var(--space-4)] flex items-center justify-between">
+            <label className="flex items-center gap-[var(--space-2)] text-[var(--text-sm)] text-[var(--text-body)]">
+              <input
+                type="checkbox"
+                checked={expandSynonyms}
+                onChange={(e) => setExpandSynonyms(e.target.checked)}
+                style={{ accentColor: "var(--color-primary)" }}
+              />
+              Expand synonyms
+            </label>
+            <Button
+              variant={shareCopied ? "secondary" : "ghost"}
+              size="sm"
+              onClick={handleShare}
+              iconLeft={<Icon name={shareCopied ? "check" : "link"} size={15} />}
+            >
+              {shareCopied ? "Link copied" : "Copy share link"}
+            </Button>
+          </div>
+        </Card>
 
-      <OutputPanel
-        rawText={query}
-        linkedin={result.linkedin}
-        xrayUrl={result.xrayUrl}
-        precedenceIssues={result.precedenceIssues}
-        overLinkedInLimit={result.overLinkedInLimit}
-        bracketReport={result.bracketReport}
-        onFixBrackets={handleFixBrackets}
-      />
-
-      <div className="flex w-full max-w-2xl gap-2">
-        <input
-          type="text"
-          value={saveName}
-          onChange={(e) => setSaveName(e.target.value)}
-          placeholder="Name this search"
-          className="flex-1 rounded border border-zinc-300 px-2 py-1 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+        <OutputPanel
+          rawText={query}
+          linkedin={result.linkedin}
+          xrayUrl={result.xrayUrl}
+          precedenceIssues={result.precedenceIssues}
+          overLinkedInLimit={result.overLinkedInLimit}
+          bracketReport={result.bracketReport}
+          onFixBrackets={handleFixBrackets}
         />
-        <button
-          type="button"
-          onClick={handleSave}
-          className="rounded border border-zinc-300 px-3 py-1 text-sm dark:border-zinc-700"
-        >
-          Save
-        </button>
+
+        <div className="flex gap-[var(--space-2)]">
+          <input
+            type="text"
+            value={saveName}
+            onChange={(e) => setSaveName(e.target.value)}
+            placeholder="Name this search"
+            className="flex-1 rounded-[var(--radius-md)] px-[12px] py-[10px] text-[var(--text-base)] text-[var(--text-body)] outline-none"
+            style={{ border: "1px solid var(--border-default)", background: "var(--surface-card)" }}
+          />
+          <Button variant="primary" onClick={handleSave}>
+            Save
+          </Button>
+        </div>
+
+        <div>
+          <div className="mb-[var(--space-4)] flex items-center gap-[var(--space-2)]">
+            <span style={{ color: "var(--indigo-700)" }}>
+              <Icon name="bookmark" size={18} />
+            </span>
+            <span
+              className="text-[16px] font-[var(--weight-semibold)] text-[var(--ink-900)]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Saved searches
+            </span>
+          </div>
+          <SavedSearches
+            searches={savedSearches}
+            onLoad={handleLoad}
+            onDelete={handleDelete}
+            onTogglePin={handleTogglePin}
+          />
+        </div>
       </div>
 
-      <SavedSearches
-        searches={savedSearches}
-        onLoad={handleLoad}
-        onDelete={handleDelete}
-        onTogglePin={handleTogglePin}
-      />
+      <footer
+        className="mt-auto px-[var(--space-6)] py-[var(--space-5)] text-center text-[var(--text-xs)] text-[var(--text-muted)]"
+        style={{ borderTop: "1px solid var(--border-default)" }}
+      >
+        SearchSmith — Boolean, corrected.
+      </footer>
     </main>
   );
 }

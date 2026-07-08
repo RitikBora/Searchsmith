@@ -1,6 +1,10 @@
 "use client";
 
 import type { SavedSearch } from "@/lib/savedSearches";
+import { Card } from "@/components/ui/Card";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 
 export interface SavedSearchesProps {
   searches: SavedSearch[];
@@ -17,9 +21,7 @@ export function SavedSearches({
 }: SavedSearchesProps) {
   if (searches.length === 0) {
     return (
-      <p className="w-full max-w-2xl text-xs text-zinc-500">
-        No saved searches yet.
-      </p>
+      <p className="text-[var(--text-xs)] text-[var(--text-muted)]">No saved searches yet.</p>
     );
   }
 
@@ -28,36 +30,52 @@ export function SavedSearches({
   const sorted = [...searches].sort((a, b) => Number(b.pinned) - Number(a.pinned));
 
   return (
-    <ul className="flex w-full max-w-2xl flex-col gap-1 text-sm">
+    <div className="grid grid-cols-1 gap-[var(--space-4)] sm:grid-cols-2 lg:grid-cols-3">
       {sorted.map((s) => (
-        <li
-          key={s.id}
-          className="flex items-center gap-2 rounded border border-zinc-200 px-2 py-1 dark:border-zinc-800"
-        >
+        <Card key={s.id} interactive padding="18px">
           <button
             type="button"
             onClick={() => onLoad(s)}
-            className="flex-1 truncate text-left"
+            className="block w-full text-left"
           >
-            {s.pinned ? "[pinned] " : ""}
-            {s.name}
+            <div className="mb-[var(--space-2)] flex items-center gap-[var(--space-2)]">
+              <span
+                className="truncate font-[var(--weight-semibold)] text-[15px] text-[var(--ink-900)]"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                {s.name}
+              </span>
+              {s.pinned && (
+                <Badge tone="accent" size="sm">
+                  Pinned
+                </Badge>
+              )}
+            </div>
+            <div className="truncate font-[family-name:var(--font-mono)] text-[12.5px] text-[var(--text-muted)]">
+              {s.rawText || "—"}
+            </div>
           </button>
-          <button
-            type="button"
-            onClick={() => onTogglePin(s.id)}
-            className="shrink-0 text-xs text-zinc-500"
-          >
-            {s.pinned ? "Unpin" : "Pin"}
-          </button>
-          <button
-            type="button"
-            onClick={() => onDelete(s.id)}
-            className="shrink-0 text-xs text-red-600"
-          >
-            Delete
-          </button>
-        </li>
+          <div className="mt-[var(--space-3)] flex items-center gap-[var(--space-2)]" style={{ borderTop: "1px solid var(--border-default)", paddingTop: "var(--space-3)" }}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => onTogglePin(s.id)}
+              iconLeft={<Icon name="bookmark" size={13} />}
+            >
+              {s.pinned ? "Unpin" : "Pin"}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => onDelete(s.id)}
+              iconLeft={<Icon name="x" size={13} />}
+              style={{ color: "var(--danger)" }}
+            >
+              Delete
+            </Button>
+          </div>
+        </Card>
       ))}
-    </ul>
+    </div>
   );
 }
