@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { motion } from "motion/react";
 import { QueryEditor } from "@/components/QueryEditor";
 import { OutputPanel } from "@/components/OutputPanel";
 import { SavedSearches } from "@/components/SavedSearches";
@@ -35,12 +36,14 @@ function Header() {
         backdropFilter: "blur(8px)",
       }}
     >
-      <span
+      <motion.span
         className="flex h-8 w-8 items-center justify-center rounded-[9px] text-white"
         style={{ background: "var(--indigo-700)" }}
+        whileHover={{ scale: 1.05, rotate: 12 }}
+        transition={{ type: "spring", stiffness: 400, damping: 40 }}
       >
         <Icon name="search-check" size={19} stroke={2.2} />
-      </span>
+      </motion.span>
       <span
         className="text-[20px] font-[var(--weight-bold)] tracking-[var(--tracking-tight)] text-[var(--ink-900)]"
         style={{ fontFamily: "var(--font-display)" }}
@@ -51,25 +54,49 @@ function Header() {
   );
 }
 
+const FADE_UP = {
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+};
+// The DS's own --ease-out / --dur-base tokens (see guidelines/motion.card.html),
+// not an arbitrary curve — keeps hero motion in the same "fast/base" vocabulary
+// as every other DS animation instead of introducing a third easing.
+const HERO_EASE = [0.22, 1, 0.36, 1] as const;
+const HERO_DURATION = 0.25;
+
 function Hero() {
   return (
     <section className="mx-auto max-w-[760px] px-[var(--space-5)] pb-[36px] pt-[56px] text-center">
       <Badge tone="accent">
         <Icon name="sparkles" size={12} /> Boolean, corrected
       </Badge>
-      <h1
+      <motion.h1
+        {...FADE_UP}
+        transition={{ duration: HERO_DURATION, ease: HERO_EASE }}
         className="mt-[18px] text-[46px] font-[var(--weight-bold)] leading-[1.05] tracking-[-0.025em] text-[var(--ink-900)]"
         style={{ fontFamily: "var(--font-display)" }}
       >
-        Fix your Boolean
+        Stop fighting
         <br />
-        in one paste.
-      </h1>
-      <p className="mx-auto mt-[16px] max-w-[520px] text-[17px] leading-[1.55] text-[var(--text-muted)]">
-        SearchSmith lints recruiter search strings, catches unbalanced parentheses and stray
-        operators, expands synonyms, and rewrites them into clean, portable Boolean for LinkedIn
-        or a Google X-ray search.
-      </p>
+        <span className="relative inline-block">
+          <span
+            aria-hidden
+            className="absolute -inset-2 rounded-2xl opacity-70 blur-2xl"
+            style={{ background: "var(--periwinkle-200)" }}
+          />
+          <span className="relative" style={{ color: "var(--indigo-700)" }}>
+            parentheses.
+          </span>
+        </span>
+      </motion.h1>
+      <motion.p
+        {...FADE_UP}
+        transition={{ duration: HERO_DURATION, ease: HERO_EASE, delay: 0.08 }}
+        className="mx-auto mt-[16px] max-w-[520px] text-[17px] leading-[1.55] text-[var(--text-muted)]"
+      >
+        SearchSmith lints your Boolean, expands it with synonyms, and hands you back a clean
+        string for LinkedIn or Google X-ray — no syntax errors, no guessing.
+      </motion.p>
     </section>
   );
 }

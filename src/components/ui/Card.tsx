@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import type { CSSProperties, ReactNode, HTMLAttributes } from "react";
+import type { HTMLMotionProps } from "motion/react";
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, "style"> {
   /** Enables hover-lift + shadow. Use for clickable cards. @default false */
@@ -11,6 +13,10 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, "style">
   style?: CSSProperties;
   children?: ReactNode;
 }
+
+// Critically damped (damping = 2*sqrt(stiffness)) — the DS's motion guideline
+// calls for "no bounces", so this settles with no overshoot.
+const LIFT_SPRING = { type: "spring", stiffness: 400, damping: 40 } as const;
 
 /**
  * The core surface primitive for SearchSmith. Soft cool-tinted shadow, hairline
@@ -28,7 +34,7 @@ export function Card({
   const [hover, setHover] = useState(false);
 
   return (
-    <div
+    <motion.div
       onMouseEnter={
         interactive
           ? (e) => {
@@ -45,20 +51,21 @@ export function Card({
             }
           : onMouseLeave
       }
+      animate={interactive ? { y: hover ? -2 : 0 } : undefined}
+      transition={LIFT_SPRING}
       style={{
         background: "var(--surface-card)",
         border: "1px solid var(--border-default)",
         borderRadius: "var(--radius-lg)",
         boxShadow: hover ? "var(--shadow-lg)" : "var(--shadow-sm)",
         padding,
-        transform: hover ? "translateY(-2px)" : "translateY(0)",
-        transition: "transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out)",
+        transition: "box-shadow var(--dur-base) var(--ease-out)",
         cursor: interactive ? "pointer" : "default",
         ...style,
       }}
-      {...rest}
+      {...(rest as HTMLMotionProps<"div">)}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

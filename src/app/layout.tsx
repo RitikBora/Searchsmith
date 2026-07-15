@@ -15,9 +15,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "SearchSmith — Boolean query builder",
+  title: "SearchSmith — Lint, Fix, and Perfect Your Boolean Search Strings",
   description:
-    "Paste your Boolean, we lint it, catch unbalanced parentheses and stray operators, and rewrite it into clean, portable syntax for any ATS.",
+    "Catch unbalanced parentheses, expand synonyms, and get clean Boolean for LinkedIn or Google X-ray. No signup, no tracking.",
   icons: {
     icon: "/app-icon.svg",
   },

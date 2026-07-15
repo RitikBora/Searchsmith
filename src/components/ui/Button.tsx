@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import type { CSSProperties, ReactNode, ButtonHTMLAttributes } from "react";
+import type { HTMLMotionProps } from "motion/react";
 
 export interface ButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style"> {
@@ -16,6 +18,10 @@ export interface ButtonProps
   style?: CSSProperties;
   children?: ReactNode;
 }
+
+// Critically damped (damping = 2*sqrt(stiffness)) — the DS's motion guideline
+// calls for "no bounces", so this snaps back with no overshoot.
+const PRESS_SPRING = { type: "spring", stiffness: 400, damping: 40 } as const;
 
 /**
  * Primary action button for SearchSmith. Indigo fill for the main action,
@@ -32,11 +38,8 @@ export function Button({
   children,
   onMouseEnter,
   onMouseLeave,
-  onMouseDown,
-  onMouseUp,
   ...rest
 }: ButtonProps) {
-  const [pressed, setPressed] = useState(false);
   const [hover, setHover] = useState(false);
 
   const sizes = {
@@ -75,7 +78,7 @@ export function Button({
   const v = variants[variant] || variants.primary;
 
   return (
-    <button
+    <motion.button
       type={type}
       disabled={disabled}
       onMouseEnter={(e) => {
@@ -84,17 +87,10 @@ export function Button({
       }}
       onMouseLeave={(e) => {
         setHover(false);
-        setPressed(false);
         onMouseLeave?.(e);
       }}
-      onMouseDown={(e) => {
-        setPressed(true);
-        onMouseDown?.(e);
-      }}
-      onMouseUp={(e) => {
-        setPressed(false);
-        onMouseUp?.(e);
-      }}
+      whileTap={disabled ? undefined : { scale: 0.97 }}
+      transition={PRESS_SPRING}
       style={{
         display: "inline-flex",
         alignItems: "center",
@@ -108,19 +104,17 @@ export function Button({
         borderRadius: s.radius,
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.5 : 1,
-        transform: pressed && !disabled ? "scale(0.97)" : "scale(1)",
-        transition:
-          "transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out)",
+        transition: "background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out)",
         outline: "none",
         whiteSpace: "nowrap",
         ...v,
         ...style,
       }}
-      {...rest}
+      {...(rest as HTMLMotionProps<"button">)}
     >
       {iconLeft}
       {children}
       {iconRight}
-    </button>
+    </motion.button>
   );
 }
