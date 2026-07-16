@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { QueryEditor } from "@/components/QueryEditor";
+import { SiteFooter } from "@/components/SiteFooter";
 import { OutputPanel } from "@/components/OutputPanel";
 import { SavedSearches } from "@/components/SavedSearches";
 import { buildQuery } from "@/lib/buildQuery";
@@ -281,12 +282,7 @@ export default function Home() {
         </div>
       </div>
 
-      <footer
-        className="mt-auto px-[var(--space-6)] py-[var(--space-5)] text-center text-[var(--text-xs)] text-[var(--text-muted)]"
-        style={{ borderTop: "1px solid var(--border-default)" }}
-      >
-        SearchSmith — Boolean, corrected.
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
